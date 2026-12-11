@@ -22,7 +22,6 @@ import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.launch
 import top.yogiczy.mytv.core.data.entities.channel.ChannelGroupList
-import top.yogiczy.mytv.core.data.entities.iptvsource.IptvSourceList
 import top.yogiczy.mytv.core.data.repositories.iptv.IptvRepository
 import top.yogiczy.mytv.core.data.repositories.iptv.IptvsProbeService
 import top.yogiczy.mytv.core.util.utils.humanizeMs
@@ -194,8 +193,9 @@ fun SettingsCategoryIptv(
                         }
                     },
                     onIptvSourceDeleted = {
-                        settingsViewModel.iptvSourceList =
-                            IptvSourceList(settingsViewModel.iptvSourceList - it)
+                        if (settingsViewModel.deleteIptvSource(it)) {
+                            mainViewModel.init()
+                        }
                     },
                 )
             }

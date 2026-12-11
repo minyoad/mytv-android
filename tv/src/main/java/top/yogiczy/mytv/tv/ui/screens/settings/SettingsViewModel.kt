@@ -18,6 +18,8 @@ import top.yogiczy.mytv.core.data.entities.epg.EpgProgrammeReserveList
 import top.yogiczy.mytv.core.data.entities.epgsource.EpgSource
 import top.yogiczy.mytv.core.data.entities.epgsource.EpgSourceList
 import top.yogiczy.mytv.core.data.entities.iptvsource.IptvSource
+import top.yogiczy.mytv.core.data.entities.iptvsource.deleteSource
+import top.yogiczy.mytv.core.data.utils.Constants
 import top.yogiczy.mytv.core.data.entities.iptvsource.IptvSourceList
 import top.yogiczy.mytv.core.data.utils.Globals
 import top.yogiczy.mytv.core.data.repositories.ValidatedFileCache
@@ -27,6 +29,19 @@ import top.yogiczy.mytv.tv.ui.utils.Configs
 import top.yogiczy.mytv.tv.data.PlayerSettingsRepository
 
 class SettingsViewModel : ViewModel() {
+    /** Returns true when playback must reload after deleting the active source. */
+    fun deleteIptvSource(source: IptvSource): Boolean {
+        val (remaining, next) = iptvSourceList.deleteSource(
+            source, iptvSourceCurrent, Constants.IPTV_SOURCE_LIST,
+        )
+        iptvSourceList = remaining
+        if (next == iptvSourceCurrent) return false
+        iptvSourceCurrent = next
+        iptvLastChannelIdx = 0
+        iptvChannelGroupHiddenList = emptySet()
+        return true
+    }
+
     private var playerSettings by mutableStateOf(PlayerSettingsRepository.settings.value)
     private var _appBootLaunch by mutableStateOf(Configs.appBootLaunch)
     var appBootLaunch: Boolean

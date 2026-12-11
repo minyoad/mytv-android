@@ -48,7 +48,6 @@ import top.yogiczy.mytv.core.data.entities.channel.ChannelList
 import top.yogiczy.mytv.core.data.entities.epg.EpgList
 import top.yogiczy.mytv.core.data.entities.epg.EpgList.Companion.recentProgramme
 import top.yogiczy.mytv.core.data.entities.epg.EpgProgramme
-import top.yogiczy.mytv.core.data.entities.iptvsource.IptvSourceList
 import top.yogiczy.mytv.core.data.repositories.iptv.IptvRepository
 import top.yogiczy.mytv.tv.ui.material.LocalPopupManager
 import top.yogiczy.mytv.tv.ui.material.SimplePopup
@@ -236,8 +235,9 @@ fun QuickOpScreeIptvSource(
                 }
             },
             onIptvSourceDeleted = {
-                settingsViewModel.iptvSourceList =
-                    IptvSourceList(settingsViewModel.iptvSourceList - it)
+                if (settingsViewModel.deleteIptvSource(it)) {
+                    mainViewModel.init()
+                }
             },
         )
     }

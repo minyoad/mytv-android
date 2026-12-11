@@ -32,7 +32,7 @@ import top.yogiczy.mytv.tv.ui.screens.iptvsource.components.IptvSourceItem
 import top.yogiczy.mytv.tv.ui.screens.settings.components.SettingsCategoryPush
 import top.yogiczy.mytv.tv.ui.theme.MyTVTheme
 import top.yogiczy.mytv.tv.ui.tooling.PreviewWithLayoutGrids
-import top.yogiczy.mytv.tv.ui.utils.focusOnLaunchedSaveable
+import top.yogiczy.mytv.tv.ui.utils.focusOnLaunched
 import top.yogiczy.mytv.tv.ui.utils.handleKeyEvents
 import top.yogiczy.mytv.tv.ui.utils.ifElse
 import kotlin.math.max
@@ -69,11 +69,12 @@ fun IptvSourceScreen(
                 IptvSourceItem(
                     modifier = Modifier.ifElse(
                         max(0, currentIptvSourceIdx) == index,
-                        Modifier.focusOnLaunchedSaveable(iptvSourceList),
+                        Modifier.focusOnLaunched(iptvSourceList),
                     ),
                     iptvSourceProvider = { source },
                     isSelectedProvider = { index == currentIptvSourceIdx },
                     onSelected = { onIptvSourceSelected(source) },
+                    canDelete = source !in Constants.IPTV_SOURCE_LIST,
                     onDeleted = {
                         if (source == iptvSourceList.last()) {
                             focusManager.moveFocus(FocusDirection.Up)
